@@ -16,7 +16,7 @@ RETRYABLE_EXCEPTIONS = {
 
 class LLMClient:
     def __init__(self):
-        self.client = httpx.AsyncClient(timeout=30)
+        self.client = httpx.AsyncClient(timeout=30, http2=True)
         self.base_url : str = "https://openrouter.ai/api/v1/chat/completions"
 
     def get_random_wait_time(attempt : int, base_delay : float, max_delay : float):
@@ -63,7 +63,7 @@ class LLMClient:
                         wait = self.get_random_wait_time(attempt, settings.BASE_DELAY, settings.MAX_DELAYS)
                         print(f"Attempt {attempt + 1} Status {response.status_code}"
                                 f"- retrying in {wait:.2f}s...")
-                        time.sleep(wait)
+                        await time.sleep(wait)
                         last_exception = requests.exceptions.HTTPError(response=response)
                         continue
 
@@ -89,7 +89,7 @@ class LLMClient:
                 wait = self.get_random_wait_time(attempt,settings.BASE_DELAY,settings.MAX_DELAYS)
                 print(f"[Attempt {attempt + 1}] {type(e).__name__}"
                         f"-retrying in {wait:.2f}s....")
-                time.sleep(wait)
+                await time.sleep(wait)
 
                 log_request(model_used=model, latency=latency, retries=attempt, response=None, error=str(e), prompt=messages)
                 last_exception = e 

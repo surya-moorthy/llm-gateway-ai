@@ -10,8 +10,8 @@ class ConfigSettings(BaseSettings):
     BASE_DELAY : float = 5.0
     MAX_RETRIES : int = 4
     MAX_DELAYS : float = 60.0
-    MAX_TOKENS : int = 200
-    TEMPERATURE : float = 0.6
+    MAX_TOKENS : int = 100
+    TEMPERATURE : float = 0.7
 
     MODEL : str = "openai/gpt-oss-20b:free"
 
