@@ -2,11 +2,11 @@ import httpx
 import time
 
 import requests
-from basic_ai_api_call.gateway.chat import ChatResponse
-from basic_ai_api_call.gateway.config import settings
+from llm_gateway_py.gateway.chat import ChatResponse
+from llm_gateway_py.gateway.config import settings
 import random
 
-from basic_ai_api_call.gateway.logger import log_request
+from llm_gateway_py.gateway.logger import log_request
 
 RETRYABLE_CODES = {429 , 500, 502, 503, 504}
 RETRYABLE_EXCEPTIONS = {

@@ -4,8 +4,6 @@ An gateway that handles retries of chat with LLMs.
 
 ## Architecture
 
-A 
-
 ```mermaid
 flowchart LR
     Client["Client"]

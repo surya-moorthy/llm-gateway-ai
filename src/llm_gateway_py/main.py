@@ -3,8 +3,8 @@ import time
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
-from basic_ai_api_call.gateway.chat import ChatRequest, ChatResponse
-from basic_ai_api_call.gateway.client import LLMClient
+from llm_gateway_py.gateway.chat import ChatRequest, ChatResponse
+from llm_gateway_py.gateway.client import LLMClient
 
 @asynccontextmanager
 async def lifespan(app : FastAPI):
