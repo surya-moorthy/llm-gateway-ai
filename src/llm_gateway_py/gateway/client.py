@@ -11,12 +11,12 @@ class LLMClient:
             "openai" : httpx.AsyncClient(
                         base_url="https://openrouter.ai/api/v1",
                         headers={"Authorization" : f"Bearer {settings.LLM_API_KEY}"},
-                        timeout=30.0
+                        timeout=6.0
                     ),
             "google" : httpx.AsyncClient(
                 base_url="https://openrouter.ai/api/v1",
-                headers={"x-api-key" : f"Bearer {settings.LLM_API_KEY}"},
-                timeout=30.0
+                headers={"Authorization" : f"Bearer {settings.LLM_API_KEY}"},
+                timeout=6.0
             )
         }
 
@@ -38,13 +38,17 @@ class LLMClient:
             client = self.clients[provider]
  
             try:
+                logging.info("Trying model: %s", model)
                 result = await self._try_model(model, client, breaker, provider, message)
+                logging.info("Model succeeded: %s", model)
                 return {**result, "model" : model, "provider" : provider}
             
-            except Exception as e:
-                logging.info(f"llm call failed at model : {model}, \n Exception : {e}")
+            except Exception:
+                logging.exception("LLM call failed for model: %s", model)
                 continue
 
+        logging.error("All LLM models failed")
+        return None
 
     async def _try_model(self, model_name : str, client : httpx.AsyncClient, breaker : CircuitBreaker, provider : str, message : str):
         async def make_request():
