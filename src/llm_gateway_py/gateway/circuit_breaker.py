@@ -1,5 +1,6 @@
 import time
 import inspect
+import logging
 
 from pydantic import BaseModel
 
@@ -23,7 +24,9 @@ class CircuitBreaker:
         if self.state == State.OPEN:
             if time.time() - self.last_failure > self.recovery_timeout:
                 self.state = State.HALF_OPEN
+                logging.info("Circuit breaker transitioning to HALF_OPEN")
             else:
+                logging.warning("Circuit breaker is OPEN — skipping request")
                 raise Exception("Circuit Breaker is OPEN")
 
         try:
@@ -45,5 +48,17 @@ class CircuitBreaker:
     def _on_failure(self):
         self.no_of_failures += 1
         self.last_failure = time.time()
+
+        logging.warning(
+            "Circuit breaker failure %d/%d",
+            self.no_of_failures,
+            self.failure_threshold,
+        )
+
         if self.no_of_failures >= self.failure_threshold:
             self.state = State.OPEN
+
+            logging.warning(
+                "Circuit breaker OPEN for %s seconds",
+                self.recovery_timeout,
+            )
