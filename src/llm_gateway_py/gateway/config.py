@@ -13,6 +13,7 @@ class ConfigSettings(BaseSettings):
     MAX_TOKENS : int = 100
     TEMPERATURE : float = 0.7
 
-    MODEL : str = "openai/gpt-oss-20b:free"
+    OPENAI_MODEL : str = "openai/gpt-oss-20b:free"
+    GEMMA_MODEL : str = "google/gemma-4-31b-it:free"
 
 settings = ConfigSettings()
